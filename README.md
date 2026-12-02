@@ -9,11 +9,11 @@ Entry for the [make.fun bounty "One Pound, One Perfect Banana Cake"](https://mak
 ## What it does
 
 `main.ts` writes one complete classic banana cake recipe to `/output/entry.txt`
-(996 characters, under the 1000-character cap). The recipe is built on one pound
+(997 characters, under the 1000-character cap). The recipe is built on one pound
 (454 g) each of flour, butter, sugar, eggs and very ripe bananas, with every
 amount repeated in grams, ordered mixing and baking steps with times and
-temperatures (175 °C / 350 °F, 55–65 min, 9×5 in loaf tin), two variation ideas
-(chocolate chips + walnuts; cinnamon + brown sugar swirl) and three fail-proof
+temperatures (170 °C / 325 °F, 60–70 min, 23 cm round tin), two variation ideas
+(dark chocolate chunks; honey + toasted hazelnuts) and three fail-proof
 tips covering a moist crumb, an even rise and a banana flavour that comes through.
 
 ## Run
