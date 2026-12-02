@@ -1,24 +1,24 @@
-// One Pound, One Perfect Banana Cake — make.fun program/v1 entry.
-// Writes one complete classic banana cake recipe (<=1000 chars) to
-// /output/entry.txt. Self-contained: no network, no files outside this repo.
 import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
-const recipe =
-  "One-Pound Banana Cake — 1 lb (454 g) plain flour; 1 lb (454 g) butter, softened; " +
-  "1 lb (454 g) caster sugar; 1 lb (454 g) eggs (about 8, beaten); 1 lb (454 g) very " +
-  "ripe bananas, mashed (about 4 large); 2 tsp baking powder; " +
-  "1 tsp vanilla; pinch of salt. Heat oven to 175 C (350 F). Grease a 9x5 in " +
-  "(23x13 cm) loaf tin. Cream butter and sugar 4 min until pale. Beat in " +
-  "eggs one by one, then vanilla and banana. Fold in flour, baking powder " +
-  "and salt until just combined. Pour in, level top. Bake 55-65 min " +
-  "until deep golden, fragrant and springy to the touch; a skewer comes out clean. Cool 10 min in tin, then on a " +
-  "rack. Variations: (1) Fold in 100 g choc chips and 80 g " +
-  "walnuts. (2) Swirl in 2 tsp cinnamon and 2 tbsp brown sugar. " +
-  "Tips: (1) Moist crumb — use black-skinned bananas; pull it out while the centre still looks a shade pale, " +
-  "never late. (2) Even rise — weigh everything; cream butter and sugar fully " +
-  "before the eggs. (3) Banana flavour — mash bananas to a liquid; salt lifts " +
-  "the banana.";
+const entry = `One-Pound Banana Cake
+
+1 lb (454 g) plain flour; 1 lb (454 g) softened butter; 1 lb (454 g) caster sugar; 1 lb (454 g) eggs, beaten; 1 lb (454 g) very ripe bananas, mashed.
+
+Heat the oven to 170°C (325°F). Butter and line a 23 cm round tin.
+
+Cream butter and sugar until pale and fluffy, about 4 minutes. Beat in the eggs a little at a time, then stir in the banana.
+
+Sift in the flour with 2 tsp baking powder and a pinch of salt; fold gently until just combined.
+
+Bake 60-70 minutes until deep golden, a skewer comes out clean and the top springs back. Cool 10 minutes in the tin, then turn out onto a rack.
+
+Variations: fold in 100 g dark chocolate chunks for a chocolate banana cake; or swirl honey and toasted hazelnuts over the top for a sticky nutty crust.
+
+Tips: use bananas freckled all over - the blacker the skin, the deeper the flavour. Stop folding once the flour disappears, so the crumb stays tender and moist. If the top browns early, cover it loosely with foil so it rises evenly.`;
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe, "utf8");
-console.log(`Wrote /output/entry.txt (${[...recipe].length} chars)`);
+writeFileSync("/output/entry.txt", entry, "utf8");
+console.log(
+  `chars=${[...entry].length} sha256=${createHash("sha256").update(entry, "utf8").digest("hex")}`,
+);
